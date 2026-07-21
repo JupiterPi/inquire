@@ -16,6 +16,7 @@ use crate::{
     terminal::get_default_terminal,
     ui::{Backend, RenderConfig, TextBackend},
     validator::StringValidator,
+    History,
 };
 
 use self::prompt::TextPrompt;
@@ -99,6 +100,9 @@ pub struct Text<'a, 'b> {
     /// Autocompleter responsible for handling suggestions and input completions.
     pub autocompleter: Option<Box<dyn Autocomplete + 'b>>,
 
+    /// History, responsible for producing previously-entered text entries
+    pub history: Option<Box<dyn History>>,
+
     /// Collection of validators to apply to the user input.
     ///
     /// Validators are executed in the order they are stored, stopping at and displaying to the user
@@ -131,6 +135,7 @@ impl<'a> Clone for Text<'a, 'static> {
             help_message: self.help_message,
             formatter: self.formatter,
             autocompleter: self.autocompleter.clone(),
+            history: self.history.clone(),
             validators: self.validators.clone(),
             page_size: self.page_size,
             render_config: self.render_config,
@@ -163,8 +168,15 @@ impl<'a, 'b> Text<'a, 'b> {
             formatter: Self::DEFAULT_FORMATTER,
             page_size: Self::DEFAULT_PAGE_SIZE,
             autocompleter: None,
+            history: None,
             render_config: get_configuration(),
         }
+    }
+
+    /// Sets the help message of the prompt.
+    pub fn with_prompt_message(mut self, message: &'a str) -> Self {
+        self.message = message;
+        self
     }
 
     /// Sets the help message of the prompt.
@@ -201,6 +213,15 @@ impl<'a, 'b> Text<'a, 'b> {
         AC: Autocomplete + 'b,
     {
         self.autocompleter = Some(Box::new(ac));
+        self
+    }
+
+    /// Sets a new history
+    pub fn with_history<H>(mut self, h: H) -> Self
+    where
+        H: History + 'static,
+    {
+        self.history = Some(Box::new(h));
         self
     }
 
