@@ -320,8 +320,9 @@ impl From<KeyEvent> for Key {
             } => Self::Tab,
             KeyEvent {
                 code: KeyCode::Backspace,
+                modifiers: m,
                 ..
-            } => Self::Backspace,
+            } => Self::Backspace(m.into()),
             KeyEvent {
                 code: KeyCode::Delete,
                 modifiers: m,

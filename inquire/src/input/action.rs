@@ -25,16 +25,30 @@ impl InnerAction for InputAction {
     where
         Self: Sized,
     {
+        // todo: some of these actions are added in a quick-and-dirty way and not very well tested or documented
+
         let action = match key {
-            Key::Backspace => Self::Delete(Magnitude::Char, LineDirection::Left),
+            Key::Backspace(KeyModifiers::NONE) => {
+                Self::Delete(Magnitude::Char, LineDirection::Left)
+            }
             Key::Char('h', m) if m.contains(KeyModifiers::CONTROL) => {
                 // Ctrl+Backspace is tricky, we don't want to handle a Ctrl+H
                 // but also don't want ctrl+h to simply write h.
                 // Let's catch this combination and ignore it.
                 return None;
             }
-
+            Key::Backspace(m)
+                if m.contains(KeyModifiers::ALT) || m.contains(KeyModifiers::CONTROL) =>
+            {
+                Self::Delete(Magnitude::Word, LineDirection::Left)
+            }
+            Key::Char('w', m) if m.contains(KeyModifiers::CONTROL) => {
+                Self::Delete(Magnitude::Word, LineDirection::Left)
+            }
             Key::Delete(m) if m.contains(KeyModifiers::CONTROL) => {
+                Self::Delete(Magnitude::Word, LineDirection::Right)
+            }
+            Key::Char('d', m) if m.contains(KeyModifiers::ALT) => {
                 Self::Delete(Magnitude::Word, LineDirection::Right)
             }
             Key::Delete(_) => Self::Delete(Magnitude::Char, LineDirection::Right),
@@ -66,7 +80,7 @@ mod test {
     #[test]
     fn backspace_results_in_delete_char_left() {
         assert_eq!(
-            InputAction::from_key(Key::Backspace, &()),
+            InputAction::from_key(Key::Backspace(KeyModifiers::NONE), &()),
             Some(InputAction::Delete(Magnitude::Char, LineDirection::Left))
         );
     }

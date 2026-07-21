@@ -19,7 +19,7 @@ bitflags! {
 pub enum Key {
     Escape,
     Enter,
-    Backspace,
+    Backspace(KeyModifiers),
     Tab,
     Delete(KeyModifiers),
     Home,

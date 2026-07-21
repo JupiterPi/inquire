@@ -30,7 +30,7 @@ fn enter_arrow_on_empty_list_does_not_panic() {
     let mut backend = fake_backend(vec![
         Key::Char('9', KeyModifiers::NONE),
         Key::Enter,
-        Key::Backspace,
+        Key::Backspace(KeyModifiers::NONE),
         Key::Char('3', KeyModifiers::NONE),
         Key::Enter,
     ]);
@@ -50,10 +50,10 @@ fn down_arrow_on_empty_list_does_not_panic() {
     let mut backend = fake_backend(vec![
         Key::Char('9', KeyModifiers::NONE),
         Key::Down(KeyModifiers::NONE),
-        Key::Backspace,
+        Key::Backspace(KeyModifiers::NONE),
         Key::Char('3', KeyModifiers::NONE),
         Key::Down(KeyModifiers::NONE),
-        Key::Backspace,
+        Key::Backspace(KeyModifiers::NONE),
         Key::Enter,
     ]);
 

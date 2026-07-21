@@ -58,10 +58,10 @@ password_test!(
     {
         let mut events = vec![];
         events.append(&mut text_to_events!("anor"));
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
         events.append(&mut text_to_events!("normal input"));
         events.push(Key::Enter);
         events
@@ -75,16 +75,16 @@ password_test!(
     {
         let mut events = vec![];
         events.append(&mut text_to_events!("anor"));
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
         events.append(&mut text_to_events!("normal input"));
         events.push(Key::Enter);
         events
@@ -99,11 +99,11 @@ password_test!(
         let mut events = vec![];
         events.append(&mut text_to_events!("1234567890"));
         events.push(Key::Enter);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
         events.append(&mut text_to_events!("yes"));
         events.push(Key::Enter);
         events
@@ -124,11 +124,11 @@ password_test!(
         let mut events = vec![];
         events.append(&mut text_to_events!("1234567890"));
         events.push(Key::Enter);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
-        events.push(Key::Backspace);
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
+        events.push(Key::Backspace(KeyModifiers::NONE));
         events.append(&mut text_to_events!("yes"));
         events.push(Key::Enter);
         events
