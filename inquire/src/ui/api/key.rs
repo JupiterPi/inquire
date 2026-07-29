@@ -33,6 +33,7 @@ pub enum Key {
     Char(char, KeyModifiers),
     #[deprecated(note = "If the key you want isn't mapped, please open a PR.")]
     Any,
+    None, // todo: does this break things?
 }
 
 #[cfg(test)]

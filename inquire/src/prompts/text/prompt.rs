@@ -11,7 +11,7 @@ use crate::{
     ui::TextBackend,
     utils::paginate,
     validator::{ErrorMessage, StringValidator, Validation},
-    Autocomplete, History, InquireError, Text,
+    Autocomplete, CustomUserError, History, InquireError, Text,
 };
 
 use super::{action::TextPromptAction, config::TextConfig, DEFAULT_HELP_MESSAGE_WITH_AC};
@@ -227,6 +227,16 @@ where
         };
 
         Ok(result)
+    }
+
+    fn autocompleter_needs_redraw(&mut self) -> Result<bool, CustomUserError> {
+        let updated_suggestions_available = self
+            .autocompleter
+            .updated_suggestions_available(self.input.content());
+        if updated_suggestions_available {
+            self.update_suggestions()?;
+        }
+        Ok(updated_suggestions_available)
     }
 
     fn handle(&mut self, action: TextPromptAction) -> InquireResult<ActionResult> {

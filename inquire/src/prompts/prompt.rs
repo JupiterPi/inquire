@@ -1,6 +1,9 @@
 //! Definitions of common behavior shared amongst all different prompt types.
 
-use crate::{error::InquireResult, input::InputActionResult, ui::CommonBackend, InquireError};
+use crate::{
+    error::InquireResult, input::InputActionResult, ui::CommonBackend, CustomUserError,
+    InquireError,
+};
 
 use super::action::{Action, InnerAction};
 
@@ -104,6 +107,10 @@ where
     /// to the prompt, which will then be submitted to this method just the same.
     fn handle(&mut self, action: Self::InnerAction) -> InquireResult<ActionResult>;
 
+    fn autocompleter_needs_redraw(&mut self) -> Result<bool, CustomUserError> {
+        Ok(false)
+    }
+
     /// Hook called for the rendering of the prompt UI.
     ///
     /// The implementation should **not** call neither `frame_setup` or
@@ -120,7 +127,7 @@ where
 
         let mut last_handle = ActionResult::NeedsRedraw;
         let final_answer = loop {
-            if last_handle.needs_redraw() {
+            if last_handle.needs_redraw() || self.autocompleter_needs_redraw()? {
                 backend.frame_setup()?;
                 self.render(backend)?;
                 backend.frame_finish(false)?;

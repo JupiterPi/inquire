@@ -38,6 +38,17 @@ pub trait Autocomplete: DynClone {
     /// content of the suggestion string.
     fn get_suggestions(&mut self, input: &str) -> Result<Vec<String>, CustomUserError>;
 
+    /// Returns whether the autocompleter has updated suggestions available.
+    /// The input loop will then call `get_suggestions` again for new results.
+    /// This is useful for autocompleters that may have asynchronous behavior, such as fetching suggestions from a remote server.
+    ///
+    /// todo: This whole feature is implemented very hastily, only a hacky afterthought,
+    /// with no regard to documentation, tests, performance, or not breaking other things.
+    /// It should probably be reimplemented more elegantly, but it works for now.
+    fn updated_suggestions_available(&mut self, _input: &str) -> bool {
+        false
+    }
+
     /// Standalone autocompletion that can be implemented based solely on the user's
     /// input.
     ///

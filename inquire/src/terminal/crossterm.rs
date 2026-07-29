@@ -68,6 +68,12 @@ impl InputReader for CrosstermKeyReader {
             return Ok(key);
         }
 
+        // this was added to avoid blocking the loop, in order to update suggestions after key presses
+        // todo: does this break things?
+        if !event::poll(std::time::Duration::from_millis(100))? {
+            return Ok(Key::None);
+        }
+
         loop {
             match event::read()? {
                 event::Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
